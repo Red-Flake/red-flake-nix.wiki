@@ -41,7 +41,6 @@ nix-alien <binary>
 <br>
 
 Example:
-
 ```bash
 ❯ nix-alien ./httpx
 
@@ -56,3 +55,26 @@ Example:
 
 [INF] Current httpx version v1.3.3 (outdated)
 ```
+
+To pass arguments to the application:
+```bash
+nix-alien ./httpx -- --foo bar
+```
+
+
+Instead of nix-alien we can also use nix-alien-ld:
+```bash
+❯ nix-alien-ld ./httpx
+
+    __    __  __       _  __
+   / /_  / /_/ /_____ | |/ /
+  / __ \/ __/ __/ __ \|   /
+ / / / / /_/ /_/ /_/ /   |
+/_/ /_/\__/\__/ .___/_/|_|
+             /_/
+
+                projectdiscovery.io
+
+[INF] Current httpx version v1.3.3 (outdated)
+```
+This will spawn a wrapped binary with NIX_LD_LIBRARY_PATH and NIX_LD setup. The resulting default.nix file will be saved to $XDG_CACHE_HOME/nix-alien/<path-uuid>/nix-ld/default.nix, making the next evaluation faster. The cache is based on the binary absolute path. You can also pass --recreate flag to force the recreation of default.nix file, and --destination to change where default.nix file will be saved.

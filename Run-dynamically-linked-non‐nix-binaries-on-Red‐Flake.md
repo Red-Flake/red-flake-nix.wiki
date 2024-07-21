@@ -2,7 +2,7 @@ You can use nix-alien to run dynamically linked binaries on Red-Flake.
 
 The problem:
 ```bash
-./httpx
+$ ./httpx
 Could not start dynamically linked executable: ./httpx
 NixOS cannot run dynamically linked executables intended for generic
 linux environments out of the box. For more information, see:
@@ -16,6 +16,13 @@ or
 ```bash
 $ ./httpx
 bash: ./httpx: No such file or directory
+```
+
+or
+
+```bash
+$ ./tor-browser/Browser/updater
+./tor-browser/Browser/updater: error while loading shared libraries: libgtk-3.so.0: cannot open shared object file: No such file or directory
 ```
 
 <br>

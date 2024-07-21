@@ -18,7 +18,11 @@ $ ./httpx
 bash: ./httpx: No such file or directory
 ```
 
+<br>
+
 Trying to run dynamically linked libraries on NixOS does not work out of the box.
+
+<br>
 
 With nix-alien we can run the binary inside a FHS shell with all needed shared dependencies to execute the binary
 

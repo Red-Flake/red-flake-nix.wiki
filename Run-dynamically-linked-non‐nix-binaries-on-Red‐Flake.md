@@ -56,11 +56,14 @@ Example:
 [INF] Current httpx version v1.3.3 (outdated)
 ```
 
+<br>
+
 To pass arguments to the application:
 ```bash
 nix-alien ./httpx -- --foo bar
 ```
 
+<br>
 
 Instead of nix-alien we can also use nix-alien-ld:
 ```bash

@@ -1,11 +1,6 @@
 You can use nix-alien to run dynamically linked binaries on Red-Flake.
 
-Usage:
-```bash
-nix-alien <binary>
-```
-
-Example:
+The problem:
 ```bash
 ./httpx
 Could not start dynamically linked executable: ./httpx
@@ -23,12 +18,18 @@ $ ./httpx
 bash: ./httpx: No such file or directory
 ```
 
-
-
 Trying to run dynamically linked libraries on NixOS does not work out of the box.
 
+With nix-alien we can run the binary inside a FHS shell with all needed shared dependencies to execute the binary
 
-With nix-alien we can run the binary inside a FHS shell with all needed shared dependencies to execute the binary:
+Usage:
+```bash
+nix-alien <binary>
+```
+<br>
+
+Example:
+
 ```bash
 ❯ nix-alien ./httpx
 

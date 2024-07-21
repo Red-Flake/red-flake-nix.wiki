@@ -1,7 +1,8 @@
 You can use `nix-alien` to run dynamically linked binaries on Red-Flake.
 <br>
 <br>
-The problem:
+## The problem:
+When trying to run dynamically linked executables on NixOS, you might encounter errors like these:
 ```bash
 $ ./httpx
 Could not start dynamically linked executable: ./httpx
@@ -28,15 +29,19 @@ $ ./tor-browser/Browser/updater
 
 <br>
 
-Trying to run dynamically linked libraries on NixOS does not work out of the box.
+NixOS does not support running dynamically linked binaries intended for other Linux distributions out of the box. This is where nix-alien comes in handy.
 
 <br>
 
-With `nix-alien` we can run the binary inside a FHS shell with all needed shared dependencies to execute the binary
+## Using nix-alien
+
+`nix-alien` creates a Foreign Host System (FHS) shell with all necessary shared dependencies to execute the binary.
+
+<br>
 
 Usage:
 ```bash
-nix-alien <binary>
+❯ nix-alien <binary>
 ```
 <br>
 
@@ -65,7 +70,10 @@ nix-alien ./httpx -- --foo bar
 
 <br>
 
-Instead of `nix-alien` we can also use `nix-alien-ld`:
+## Using `nix-alien-ld`
+
+Alternatively, you can use `nix-alien-ld` to run the binary. This method spawns a wrapped binary with `NIX_LD_LIBRARY_PATH` and `NIX_LD` properly set up.
+
 ```bash
 ❯ nix-alien-ld ./httpx
 
@@ -80,4 +88,9 @@ Instead of `nix-alien` we can also use `nix-alien-ld`:
 
 [INF] Current httpx version v1.3.3 (outdated)
 ```
-This will spawn a wrapped binary with `NIX_LD_LIBRARY_PATH` and `NIX_LD` setup. The resulting `default.nix` file will be saved to `$XDG_CACHE_HOME/nix-alien/<path-uuid>/nix-ld/default.nix`, making the next evaluation faster. The cache is based on the binary absolute path. You can also pass `--recreate` flag to force the recreation of `default.nix` file, and `--destination` to change where `default.nix` file will be saved.
+
+This will generate a `default.nix` file saved to `$XDG_CACHE_HOME/nix-alien/<path-uuid>/nix-ld/default.nix`, speeding up future evaluations. The cache is based on the binary's absolute path.
+
+Additional Flags:
+    `--recreate`: Forces the recreation of the `default.nix` file.
+    `--destination`: Changes where the `default.nix file will be saved.

@@ -1,4 +1,4 @@
-You can use nix-alien to run dynamically linked binaries on Red-Flake.
+You can use `nix-alien` to run dynamically linked binaries on Red-Flake.
 <br>
 <br>
 The problem:
@@ -32,7 +32,7 @@ Trying to run dynamically linked libraries on NixOS does not work out of the box
 
 <br>
 
-With nix-alien we can run the binary inside a FHS shell with all needed shared dependencies to execute the binary
+With `nix-alien` we can run the binary inside a FHS shell with all needed shared dependencies to execute the binary
 
 Usage:
 ```bash
@@ -65,7 +65,7 @@ nix-alien ./httpx -- --foo bar
 
 <br>
 
-Instead of nix-alien we can also use nix-alien-ld:
+Instead of `nix-alien` we can also use `nix-alien-ld`:
 ```bash
 ❯ nix-alien-ld ./httpx
 
@@ -80,4 +80,4 @@ Instead of nix-alien we can also use nix-alien-ld:
 
 [INF] Current httpx version v1.3.3 (outdated)
 ```
-This will spawn a wrapped binary with NIX_LD_LIBRARY_PATH and NIX_LD setup. The resulting default.nix file will be saved to $XDG_CACHE_HOME/nix-alien/<path-uuid>/nix-ld/default.nix, making the next evaluation faster. The cache is based on the binary absolute path. You can also pass --recreate flag to force the recreation of default.nix file, and --destination to change where default.nix file will be saved.
+This will spawn a wrapped binary with `NIX_LD_LIBRARY_PATH` and `NIX_LD` setup. The resulting `default.nix` file will be saved to `$XDG_CACHE_HOME/nix-alien/<path-uuid>/nix-ld/default.nix`, making the next evaluation faster. The cache is based on the binary absolute path. You can also pass `--recreate` flag to force the recreation of `default.nix` file, and `--destination` to change where `default.nix` file will be saved.

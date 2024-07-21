@@ -1,0 +1,41 @@
+You can use nix-alien to run dynamically linked binaries on Red-Flake.
+
+Usage:
+```bash
+nix-alien <binary>
+```
+
+Example:
+```bash
+./httpx
+Could not start dynamically linked executable: ./httpx
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+```
+
+or
+
+```bash
+$ ./httpx
+bash: ./httpx: No such file or directory
+```
+
+
+Trying to run dynamically linked libraries on NixOS does not work out of the box.
+
+With nix-alien we can run the binary inside a FHS shell with all needed shared dependencies to execute the binary:
+```bash
+❯ nix-alien ./httpx
+
+    __    __  __       _  __
+   / /_  / /_/ /_____ | |/ /
+  / __ \/ __/ __/ __ \|   /
+ / / / / /_/ /_/ /_/ /   |
+/_/ /_/\__/\__/ .___/_/|_|
+             /_/
+
+                projectdiscovery.io
+
+[INF] Current httpx version v1.3.3 (outdated)
+```

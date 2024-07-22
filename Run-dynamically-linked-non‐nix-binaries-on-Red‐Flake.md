@@ -33,7 +33,7 @@ NixOS does not support running dynamically linked binaries intended for other Li
 
 <br>
 
-## Using nix-alien
+## Using `nix-alien`
 
 `nix-alien` creates a Foreign Host System (FHS) shell with all necessary shared dependencies to execute the binary.
 

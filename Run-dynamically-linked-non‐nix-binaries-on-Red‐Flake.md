@@ -92,6 +92,7 @@ Alternatively, you can use `nix-alien-ld` to run the binary. This method spawns 
 This will generate a `default.nix` file saved to `$XDG_CACHE_HOME/nix-alien/<path-uuid>/nix-ld/default.nix`, speeding up future evaluations. The cache is based on the binary's absolute path.
 
 Additional Flags:
-    `--recreate`: Forces the recreation of the `default.nix` file.
 
-    `--destination`: Changes where the `default.nix file will be saved.
+    - `--recreate`: Forces the recreation of the `default.nix` file.
+
+    - `--destination`: Changes where the `default.nix file will be saved.

@@ -94,4 +94,4 @@ This will generate a `default.nix` file saved to `$XDG_CACHE_HOME/nix-alien/<pat
 Additional Flags:
 
 - `--recreate`: Forces the recreation of the `default.nix` file.
-- `--destination`: Changes where the `default.nix file will be saved.
+- `--destination`: Changes where the `default.nix` file will be saved.

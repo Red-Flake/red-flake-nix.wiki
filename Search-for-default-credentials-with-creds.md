@@ -4,7 +4,7 @@ You can use the tool [DefaultCreds-cheat-sheet](https://github.com/ihebski/Defau
 
 ## Usage
 
-Use the tool creds to search for any common default credentials for a given product / software name.
+Use the tool `creds` to search for any common default credentials for a given product / software name.
 ```bash
 creds search <product>
 ```

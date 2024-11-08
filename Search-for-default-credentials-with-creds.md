@@ -1,4 +1,4 @@
-You can use the tool [DefaultCreds-cheat-sheet](https://github.com/ihebski/DefaultCreds-cheat-sheet) to search for common default credentials.
+You can use the tool [DefaultCreds-cheat-sheet](https://github.com/ihebski/DefaultCreds-cheat-sheet) ("creds") to search for common default credentials.
 
 <br>
 

@@ -38,5 +38,5 @@ creds search <product>
 +----------------------------------+------------+------------+
 ```
 
-As we can see from the output above, the tool creds found several default
+As we can see from the output above, the tool `creds` found several default
 credentials for the Apache Tomcat Host Manager which we can try.
